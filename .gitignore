@@ -1,0 +1,39 @@
+# frappe-bench workspace: track ONLY our own files.
+# Tracked: CLAUDE.md, Procfile, patches.txt, config/*.conf, this file.
+
+# Apps are separate git repos (frappe, erpnext, later our_app). Never commit them here.
+apps/
+
+# Site data: database passwords, encryption keys, uploads, backups. NEVER commit.
+sites/
+
+# Python virtual environment, browser binary, local services, logs
+env/
+chromium/
+flow-server/
+logs/
+*.log
+
+# Runtime state written by bench and Redis
+config/pids/
+config/*.lock
+config/scheduler_process
+# Redis ACL files can hold passwords
+config/*.acl
+
+# Build output, caches, editors, OS files
+node_modules/
+__pycache__/
+*.py[cod]
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Secrets and local settings, wherever they appear
+.env
+.env.*
+*.pem
+*.key
+id_*
+.claude/settings.local.json
